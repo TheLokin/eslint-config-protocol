@@ -27,6 +27,7 @@ export function isEditorEnvironment(): boolean {
 export function isGitHooksOrLintStaged(): boolean {
   return !!(
     process.env.GIT_PARAMS ||
+    process.env.GIT_INDEX_FILE ||
     process.env.VSCODE_GIT_COMMAND ||
     process.env.npm_lifecycle_script?.startsWith("lint-staged")
   )

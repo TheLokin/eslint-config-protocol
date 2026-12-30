@@ -2,9 +2,6 @@ import type { TypedFlatConfigItem } from "../types/config"
 import { GLOB_TESTS } from "../lib/globs"
 import { interopDefault } from "../lib/utils"
 
-// Cached across calls so the merged plugin is only built once
-let pluginTest: unknown
-
 export async function test(
   options: {
     isInEditor?: boolean
@@ -12,25 +9,13 @@ export async function test(
 ): Promise<TypedFlatConfigItem[]> {
   const { isInEditor = false } = options
 
-  const [pluginVitest, pluginNoOnlyTests] = await Promise.all([
-    interopDefault(import("@vitest/eslint-plugin")),
-    // @ts-expect-error missing types
-    interopDefault(import("eslint-plugin-no-only-tests")),
-  ])
-
-  pluginTest = pluginTest || {
-    ...pluginVitest,
-    rules: {
-      ...pluginVitest.rules,
-      ...pluginNoOnlyTests.rules,
-    },
-  }
+  const pluginVitest = interopDefault(import("@vitest/eslint-plugin"))
 
   return [
     {
       name: "protocol/test/setup",
       plugins: {
-        test: pluginTest,
+        test: pluginVitest,
       },
     },
     {
@@ -38,9 +23,9 @@ export async function test(
       files: [GLOB_TESTS],
       rules: {
         "test/consistent-test-it": ["error", { fn: "it", withinDescribe: "it" }],
+        "test/no-focused-tests": [isInEditor ? "warn" : "error", { fixable: false }],
         "test/no-identical-title": "error",
         "test/no-import-node-test": "error",
-        "test/no-only-tests": isInEditor ? "warn" : "error",
         "test/prefer-hooks-in-order": "error",
         "test/prefer-lowercase-title": "error",
         "e18e/prefer-static-regex": "off",

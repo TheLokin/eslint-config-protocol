@@ -191,7 +191,7 @@ export default function protocol(
 
   if (isInEditor) {
     composer = composer.disableRulesFix(
-      ["unused-imports/no-unused-imports", "test/no-only-tests", "prefer-const"],
+      ["unused-imports/no-unused-imports", "test/no-focused-tests", "prefer-const"],
       {
         builtinRules: () =>
           import(["eslint", "use-at-your-own-risk"].join("/")).then(

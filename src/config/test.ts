@@ -9,7 +9,7 @@ export async function test(
 ): Promise<TypedFlatConfigItem[]> {
   const { isInEditor = false } = options
 
-  const pluginVitest = interopDefault(import("@vitest/eslint-plugin"))
+  const pluginVitest = await interopDefault(import("@vitest/eslint-plugin"))
 
   return [
     {

@@ -1,4 +1,24 @@
-# Latest v1.1.0
+# Latest v2.0.0
+
+## ⚠️ Breaking Changes
+
+- Replace `test/no-focused-tests` with `eslint-plugin-no-only-tests`.
+
+## ✨ Features
+
+- Add MDX support via `eslint-plugin-mdx`.
+
+## 🐛 Bug Fixes
+
+- Exclude Git commit hooks from editor detection.
+
+## 📦 Dependencies
+
+- Upgrade `eslint-plugin-unicorn` to v81.
+
+Full Changelog: https://github.com/TheLokin/eslint-config-protocol/compare/v1.1.0...v2.0.0
+
+# v1.1.0
 
 ## ✨ Features
 

@@ -175,6 +175,13 @@ export interface OptionsConfig {
   toml?: boolean
 
   /**
+   * Enable MDX rules.
+   *
+   * @default true
+   */
+  mdx?: boolean
+
+  /**
    * Enable Markdown rules, including code snippets inside Markdown files.
    *
    * @default true

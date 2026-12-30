@@ -2,7 +2,7 @@ import type { Linter } from "eslint"
 import type { TypedFlatConfigItem } from "../types/config"
 import type { OptionsConfig, OptionsTypescript } from "../types/options"
 import process from "node:process"
-import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_TS, GLOB_TSX } from "../lib/globs"
+import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_MDX, GLOB_TS, GLOB_TSX } from "../lib/globs"
 import { interopDefault, renameRules } from "../lib/utils"
 
 export async function typescript(
@@ -15,7 +15,7 @@ export async function typescript(
 
   const files = [GLOB_TS, GLOB_TSX, ...componentExts.map((ext) => `**/*.${ext}`)]
   const filesTypeAware = [GLOB_TS, GLOB_TSX]
-  const ignoresTypeAware = [`${GLOB_MARKDOWN}/**`, GLOB_ASTRO_TS]
+  const ignoresTypeAware = [`${GLOB_MDX}/**`, `${GLOB_MARKDOWN}/**`, GLOB_ASTRO_TS]
   const isTypeAware = !!tsconfigPath
 
   const [pluginTs, parserTs] = await Promise.all([

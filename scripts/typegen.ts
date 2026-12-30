@@ -30,6 +30,7 @@ const configs = await protocol({
   jsonc: true,
   yaml: true,
   toml: true,
+  mdx: true,
   markdown: true,
 }).prepend({
   plugins: {

@@ -17,6 +17,7 @@ import { jsdoc } from "./config/jsdoc"
 import { jsonc } from "./config/jsonc"
 import { jsx } from "./config/jsx"
 import { markdown } from "./config/markdown"
+import { mdx } from "./config/mdx"
 import { nextjs } from "./config/nextjs"
 import { node } from "./config/node"
 import { perfectionist } from "./config/perfectionist"
@@ -98,6 +99,7 @@ export default function protocol(
     jsonc: enableJsonc = true,
     yaml: enableYaml = true,
     toml: enableToml = true,
+    mdx: enableMdx = true,
     markdown: enableMarkdown = true,
   } = options
 
@@ -168,7 +170,8 @@ export default function protocol(
   if (enableYaml) configs.push(yaml(), sortPnpmWorkspace())
   if (enableToml) configs.push(toml())
 
-  if (enableMarkdown) configs.push(markdown({ componentExts: enableVue ? ["vue"] : [] }))
+  if (enableMdx) configs.push(mdx({ componentExts }))
+  if (enableMarkdown) configs.push(markdown({ componentExts }))
 
   configs.push(disables())
 

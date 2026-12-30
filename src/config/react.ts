@@ -2,7 +2,7 @@ import type { Linter } from "eslint"
 import type { TypedFlatConfigItem } from "../types/config"
 import type { OptionsTypescript } from "../types/options"
 import { isPackageExists } from "local-pkg"
-import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_SRC, GLOB_TS, GLOB_TSX } from "../lib/globs"
+import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_MDX, GLOB_SRC, GLOB_TS, GLOB_TSX } from "../lib/globs"
 import { interopDefault } from "../lib/utils"
 
 const ReactRefreshAllowConstantExportPackages = ["vite"]
@@ -19,7 +19,7 @@ export async function react(options: OptionsTypescript = {}): Promise<TypedFlatC
   const { tsconfigPath } = options
 
   const filesTypeAware = [GLOB_TS, GLOB_TSX]
-  const ignoresTypeAware = [`${GLOB_MARKDOWN}/**`, GLOB_ASTRO_TS]
+  const ignoresTypeAware = [`${GLOB_MDX}/**`, `${GLOB_MARKDOWN}/**`, GLOB_ASTRO_TS]
   const isTypeAware = !!tsconfigPath
 
   const [pluginReact, pluginReactRefresh] = await Promise.all([

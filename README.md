@@ -135,6 +135,7 @@ export default protocol(
 | `jsonc`      | `boolean`                      | `true`        | Enable JSONC rules. Covers `.json`, `.json5` and `.jsonc` files.                                                    |
 | `yaml`       | `boolean`                      | `true`        | Enable YAML rules.                                                                                                  |
 | `toml`       | `boolean`                      | `true`        | Enable TOML rules.                                                                                                  |
+| `mdx`        | `boolean`                      | `true`        | Enable MDX rules.                                                                                                   |
 | `markdown`   | `boolean`                      | `true`        | Enable Markdown rules, including code snippets inside Markdown files.                                               |
 
 Sub-options are available when the corresponding option is set to an object:

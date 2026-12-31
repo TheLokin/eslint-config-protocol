@@ -2,7 +2,7 @@
 
 ## ⚠️ Breaking Changes
 
-- Replace `test/no-focused-tests` with `eslint-plugin-no-only-tests`.
+- Replace `eslint-plugin-no-only-tests` with `test/no-focused-tests`.
 
 ## ✨ Features
 
